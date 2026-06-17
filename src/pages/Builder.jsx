@@ -1,0 +1,90 @@
+import { useRef, useCallback, useState } from 'react'
+import { useResume } from '../context/ResumeContext'
+import html2canvas from 'html2canvas'
+import jsPDF from 'jspdf'
+
+import Header from '../components/layout/Header'
+import MobileTab from '../components/layout/MobileTab'
+import EditorPanel from '../components/editor/EditorPanel'
+import ResumePreview from '../components/preview/ResumePreview'
+import AiAssistant from '../components/ai/AiAssistant'
+import PaywallModal from '../components/paywall/PaywallModal'
+
+export default function Builder() {
+  const { state, dispatch } = useResume()
+  const previewRef = useRef(null)
+  const [exporting, setExporting] = useState(false)
+
+  const handleExport = useCallback(async () => {
+    if (!state.ui.isPro) { dispatch({ type: 'TOGGLE_UI', key: 'showPaywall', value: true }); return }
+    if (!previewRef.current) return
+    setExporting(true)
+    try {
+      const el = previewRef.current
+      const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false })
+      const imgData = canvas.toDataURL('image/png')
+      const pdf = new jsPDF('p', 'mm', 'a4')
+      const imgW = 210, pageH = 297
+      const imgH = (canvas.height * imgW) / canvas.width
+      let hLeft = imgH, pos = 0
+      pdf.addImage(imgData, 'PNG', 0, pos, imgW, hLeft)
+      hLeft -= pageH
+      while (hLeft > 0) { pos -= pageH; pdf.addPage(); pdf.addImage(imgData, 'PNG', 0, pos, imgW, imgH); hLeft -= pageH }
+      pdf.save(`${state.resume.name || '简历'}.pdf`)
+    } catch (e) { alert('导出失败，请重试'); console.error(e) }
+    setExporting(false)
+  }, [state.ui.isPro, state.resume.name, dispatch])
+
+  const showAi = state.ui.showAiPanel
+
+  return (
+    <div className="min-h-screen bg-surface flex flex-col h-screen overflow-hidden">
+      <Header exporting={exporting} onExport={handleExport} />
+
+      {/* 小屏 Tab 切换 */}
+      <MobileTab
+        activeTab={state.ui.activeTab}
+        onTabChange={tab => dispatch({ type: 'TOGGLE_UI', key: 'activeTab', value: tab })}
+        extraTabs={[{ key: 'ai', label: 'AI助手' }]} />
+
+      {/* 主体：双栏(md+) / 单栏(小屏) */}
+      <div className="flex-1 flex overflow-hidden min-h-0">
+        {/* 左：编辑 */}
+        <div className={`w-full md:w-[380px] md:min-w-[380px] bg-white border-r border-border overflow-y-auto shrink-0 ${
+          state.ui.activeTab !== 'edit' ? 'hidden md:block' : ''
+        }`}>
+          <EditorPanel />
+        </div>
+
+        {/* 右：预览 */}
+        <div className={`flex-1 overflow-y-auto bg-neutral-200/50 flex justify-center ${
+          state.ui.activeTab !== 'preview' ? 'hidden md:flex' : 'flex'
+        }`}>
+          <div className="w-full max-w-[210mm] my-5 mx-3">
+            <div ref={previewRef} className="bg-white shadow-lg" style={{ minHeight: '297mm', padding: '17mm 19mm' }}>
+              <ResumePreview />
+            </div>
+          </div>
+        </div>
+
+        {/* AI 助手（桌面侧栏） */}
+        {showAi && (
+          <div className={`hidden md:block w-[320px] min-w-[320px] shrink-0 border-l border-border overflow-hidden ${
+            state.ui.activeTab !== 'edit' ? 'md:hidden' : ''
+          }`}>
+            <AiAssistant />
+          </div>
+        )}
+
+        {/* AI 助手（小屏） */}
+        <div className={`w-full overflow-y-auto md:hidden ${
+          state.ui.activeTab !== 'ai' ? 'hidden' : ''
+        }`}>
+          <AiAssistant />
+        </div>
+      </div>
+
+      {state.ui.showPaywall && <PaywallModal />}
+    </div>
+  )
+}

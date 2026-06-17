@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════
+   简历助手 · 设计系统
+
+   原则：干净、专业、可信。
+   不靠"AI感"唬人，靠内容质量帮到用户。
+
+   参考：Notion, Linear, Stripe
+   ═══════════════════════════════════════════ */
+
+@theme {
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-light: #eff6ff;
+
+  --color-ink: #171717;
+  --color-ink-secondary: #525252;
+  --color-ink-tertiary: #a3a3a3;
+
+  --color-surface: #fafafa;
+  --color-border: #e5e5e5;
+  --color-border-light: #f0f0f0;
+}
+
+@layer base {
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #fafafa;
+    color: #171717;
+    margin: 0;
+  }
+}
+
+/* 干净的聚焦样式，所有地方统一 */
+*:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
