@@ -13,7 +13,7 @@ const ResumePreview = forwardRef(function ResumePreview(props, ref) {
     ? '"Noto Serif SC", "STSong", "SimSun", Georgia, serif'
     : '"PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif'
 
-  const hasContent = data.summary || data.university || data.experiences.some(e => e.company) || data.skills
+  const hasContent = data.summary || data.university || data.experiences.some(e => e.organization || e.company) || data.skills
   const nameDisplay = data.name || '张同学'
   const bodyColor = t.primaryColor === '#000000' || t.primaryColor === '#1a1a1a' || t.primaryColor === '#111111' ? '#3a3a3a' : t.metaColor
 

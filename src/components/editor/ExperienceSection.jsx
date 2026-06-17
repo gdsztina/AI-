@@ -131,18 +131,30 @@ export default function ExperienceSection() {
 
             {/* 表单 */}
             <div className="space-y-2.5">
-              <Input placeholder={t.orgPlaceholder} value={exp.organization || ''}
-                onChange={e => updateExp(i, 'organization', e.target.value)} />
-              <div className="grid grid-cols-2 gap-2.5">
-                <Input placeholder={t.rolePlaceholder} value={exp.role || ''}
-                  onChange={e => updateExp(i, 'role', e.target.value)} />
-                <Input placeholder="时间段（如 2024.06-09）" value={exp.duration || ''}
-                  onChange={e => updateExp(i, 'duration', e.target.value)} />
+              <div>
+                <label className="block text-xs font-medium text-ink-secondary mb-1">{t.orgLabel}</label>
+                <Input placeholder={t.orgPlaceholder} value={exp.organization || ''}
+                  onChange={e => updateExp(i, 'organization', e.target.value)} />
               </div>
-              <Textarea rows={3}
-                placeholder="你做了什么 + 结果是什么。&#10;例：独立完成前端页面开发，上线后日均访问 2000+。"
-                value={exp.desc || ''}
-                onChange={e => updateExp(i, 'desc', e.target.value)} />
+              <div className="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block text-xs font-medium text-ink-secondary mb-1">{t.roleLabel}</label>
+                  <Input placeholder={t.rolePlaceholder} value={exp.role || ''}
+                    onChange={e => updateExp(i, 'role', e.target.value)} />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-ink-secondary mb-1">时间段</label>
+                  <Input placeholder="如：2024.06 - 09" value={exp.duration || ''}
+                    onChange={e => updateExp(i, 'duration', e.target.value)} />
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-ink-secondary mb-1">具体做了什么、结果如何</label>
+                <Textarea rows={3}
+                  placeholder="你做了什么 + 结果是什么。&#10;例：独立完成前端页面开发，上线后日均访问 2000+。"
+                  value={exp.desc || ''}
+                  onChange={e => updateExp(i, 'desc', e.target.value)} />
+              </div>
             </div>
           </div>
         )

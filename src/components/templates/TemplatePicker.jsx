@@ -26,7 +26,7 @@ export default function TemplatePicker() {
       {state.ui.showTemplatePicker && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => dispatch({ type: 'TOGGLE_UI', key: 'showTemplatePicker', value: false })} />
-          <div className="absolute top-full left-0 mt-2 bg-white border border-border rounded-xl shadow-xl z-20 w-[500px] max-h-[520px] overflow-y-auto p-4">
+          <div className="absolute top-full left-0 mt-2 bg-white border border-border rounded-xl shadow-xl z-20 w-[calc(100vw-2rem)] max-w-[500px] max-h-[520px] overflow-y-auto p-4">
             <p className="text-xs text-ink-tertiary mb-3 px-1">
               12 套模板 · 4 大风格系列 — 同一份内容，不同的人看到不同的你
             </p>

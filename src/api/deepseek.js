@@ -63,8 +63,6 @@ export async function rewriteExperience(originalText) {
     .replace(/__PARA__/g, '\n\n')     // 恢复段落间距
     .replace(/[ \t]{2,}/g, ' ')       // 合并多余空格
     .trim()
-  console.log('AI原始:', JSON.stringify(result))
-  console.log('AI清洗:', JSON.stringify(cleaned))
   return cleaned
 }
 
@@ -98,8 +96,8 @@ export async function generateSummary(resumeData) {
     resumeData.university ? `学校：${resumeData.university}` : '',
     resumeData.major ? `专业：${resumeData.major}` : '',
     resumeData.skills ? `技能：${resumeData.skills}` : '',
-    resumeData.experiences?.filter(e => e.company || e.desc).map(e =>
-      [e.company, e.role, e.desc].filter(Boolean).join(' | ')
+    resumeData.experiences?.filter(e => e.organization || e.company || e.desc).map(e =>
+      [e.organization || e.company, e.role, e.desc].filter(Boolean).join(' | ')
     ).join('\n') || '',
     resumeData.summary ? `当前自我评价：${resumeData.summary}` : '',
   ].filter(Boolean).join('\n')
@@ -136,7 +134,7 @@ export async function matchJD(jd, resumeData) {
     resumeData.summary ? `自我评价：${resumeData.summary}` : '',
     resumeData.skills ? `技能：${resumeData.skills}` : '',
     ...resumeData.experiences.map(e =>
-      [e.company, e.role, e.desc].filter(Boolean).join(' - ')
+      [e.organization || e.company, e.role, e.desc].filter(Boolean).join(' - ')
     ),
     resumeData.university ? `教育：${resumeData.university} ${resumeData.major}` : '',
   ].filter(Boolean).join('\n')

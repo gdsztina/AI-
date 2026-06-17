@@ -33,7 +33,7 @@ export default function Home() {
           写一份 HR 愿意读完的简历
         </h1>
         <p className="text-ink-secondary leading-relaxed mb-8 max-w-lg mx-auto">
-          6 套专业排版模板，AI 改写经历描述，JD 智能匹配。
+          12 套专业排版模板，AI 改写经历描述，JD 智能匹配。
           每个栏位配有写作提示——告诉你 HR 想看什么、多数人怎么写错的。
         </p>
         <button onClick={() => navigate('/builder')}
