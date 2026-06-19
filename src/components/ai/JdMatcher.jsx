@@ -4,13 +4,14 @@ import { matchJD } from '../../api/deepseek'
 import Textarea from '../common/Textarea'
 
 export default function JdMatcher() {
-  const { state } = useResume()
+  const { state, dispatch } = useResume()
   const [jd, setJd] = useState('')
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState(null)
   const [error, setError] = useState('')
 
   const handleAnalyze = async () => {
+    if (!state.ui.isPro) { dispatch({ type: 'TOGGLE_UI', key: 'showPaywall', value: true }); return }
     if (!jd.trim()) return
     setLoading(true); setError(''); setResult(null)
     try { setResult(await matchJD(jd, state.resume)) }
@@ -25,6 +26,7 @@ export default function JdMatcher() {
       <div>
         <label className="text-xs font-semibold text-ink mb-1.5 block">粘贴职位描述（JD）</label>
         <Textarea rows={5} placeholder="把招聘网站的职位描述粘贴到这里..." value={jd} onChange={e => setJd(e.target.value)} />
+        {!state.ui.isPro && <p className="text-[10px] text-ink-tertiary mt-1">专业版功能 · <button onClick={() => dispatch({ type: 'TOGGLE_UI', key: 'showPaywall', value: true })} className="underline hover:text-ink">升级 ¥29.9</button></p>}
         <button onClick={handleAnalyze} disabled={!jd.trim() || loading}
           className="mt-2.5 w-full py-2.5 bg-ink text-white text-sm rounded-lg hover:bg-neutral-800 disabled:opacity-40 transition-colors font-medium">
           {loading ? '分析中...' : '分析匹配度'}

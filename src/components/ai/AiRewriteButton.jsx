@@ -4,15 +4,19 @@ import { rewriteExperience } from '../../api/deepseek'
 import DiffCard from './DiffCard'
 
 export default function AiRewriteButton({ originalText, expIndex }) {
-  const { dispatch } = useResume()
+  const { state, dispatch } = useResume()
   const [loading, setLoading] = useState(false)
   const [showDiff, setShowDiff] = useState(false)
   const [suggestion, setSuggestion] = useState('')
   const [error, setError] = useState('')
 
   const handleRewrite = async () => {
+    if (!state.ui.isPro && state.aiUsageCount >= 5) {
+      dispatch({ type: 'TOGGLE_UI', key: 'showPaywall', value: true })
+      return
+    }
     setLoading(true); setError(''); setShowDiff(true)
-    try { const r = await rewriteExperience(originalText); setSuggestion(r) }
+    try { const r = await rewriteExperience(originalText); setSuggestion(r); dispatch({ type: 'INCREMENT_AI_USAGE' }) }
     catch (e) { setError(e.message || '请求失败') }
     setLoading(false)
   }

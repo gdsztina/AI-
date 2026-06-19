@@ -4,15 +4,19 @@ import { diagnoseResume } from '../../api/deepseek'
 import JdMatcher from './JdMatcher'
 
 export default function AiAssistant() {
-  const { state } = useResume()
+  const { state, dispatch } = useResume()
   const [activeTab, setActiveTab] = useState('diagnose')
   const [diagnosis, setDiagnosis] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
   const handleDiagnose = async () => {
+    if (!state.ui.isPro && state.aiUsageCount >= 5) {
+      dispatch({ type: 'TOGGLE_UI', key: 'showPaywall', value: true })
+      return
+    }
     setLoading(true); setError('')
-    try { const r = await diagnoseResume(state.resume); setDiagnosis(r) }
+    try { const r = await diagnoseResume(state.resume); setDiagnosis(r); dispatch({ type: 'INCREMENT_AI_USAGE' }) }
     catch (e) { setError(e.message || '诊断失败') }
     setLoading(false)
   }
@@ -75,7 +79,13 @@ export default function AiAssistant() {
         {activeTab === 'jd' && <JdMatcher />}
       </div>
 
-      <div className="px-4 py-2 border-t border-border shrink-0">
+      <div className="px-4 py-2 border-t border-border shrink-0 space-y-0.5">
+        {!state.ui.isPro && (
+          <p className="text-[10px] text-ink-tertiary text-center">
+            剩余 AI 次数：<span className={state.aiUsageCount >= 5 ? 'text-red-500 font-semibold' : 'font-semibold text-ink'}>{5 - state.aiUsageCount}</span> / 5
+            {state.aiUsageCount >= 5 && <span className="block">· 升级专业版无限次 ·</span>}
+          </p>
+        )}
         <p className="text-[10px] text-ink-tertiary text-center">Powered by DeepSeek</p>
       </div>
     </div>

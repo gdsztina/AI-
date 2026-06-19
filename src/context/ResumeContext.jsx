@@ -7,6 +7,7 @@ import { createContext, useContext, useReducer, useEffect, useCallback } from 'r
 
 const STORAGE_KEY = 'resume-builder-state'
 const MAX_HISTORY = 50
+const FREE_AI_LIMIT = 5
 
 // ── 初始状态 ──
 const initialState = {
@@ -28,6 +29,8 @@ const initialState = {
   // 用于实现撤销/重做的历史栈
   past: [],
   future: [],
+  // 用量追踪
+  aiUsageCount: 0,
   // UI 状态
   ui: {
     activeTab: 'edit',
@@ -60,6 +63,7 @@ function loadState() {
         ...parsed,
         resume: { ...initialState.resume, ...parsed.resume },
         ui: { ...initialState.ui, ...parsed.ui },
+        aiUsageCount: parsed.aiUsageCount || 0,
         // 历史栈不恢复（刷新后撤销链意义不大）
         past: [],
         future: [],
@@ -155,6 +159,10 @@ function reducer(state, action) {
       }
     }
 
+    /* ═══ AI 用量 ═══ */
+    case 'INCREMENT_AI_USAGE':
+      return { ...state, aiUsageCount: state.aiUsageCount + 1 }
+
     /* ═══ UI ═══ */
     case 'TOGGLE_UI':
       return {
@@ -205,6 +213,7 @@ export function ResumeProvider({ children }) {
           resume: state.resume,
           template: state.template,
           ui: state.ui,
+          aiUsageCount: state.aiUsageCount,
         }))
       } catch { /* quota exceeded，忽略 */ }
     }, 1000)

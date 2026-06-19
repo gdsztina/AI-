@@ -20,6 +20,7 @@ const TEMPLATES = {
   air: {
     id: 'air',
     name: '素白',
+    isFree: true,
     family: '简约系',
     description: '极简白底 + 细灰线，信息自己会说话',
     forWho: '不想让设计抢内容风头的人 / 学术 / 公务员',
@@ -100,6 +101,7 @@ const TEMPLATES = {
   navy: {
     id: 'navy',
     name: '墨蓝',
+    isFree: true,
     family: '专业系',
     description: '深靛蓝 + 暖金点缀，投行的默认皮肤',
     forWho: '金融 / 银行 / 咨询 / 律师 / 四大',
@@ -184,6 +186,7 @@ const TEMPLATES = {
   ocean: {
     id: 'ocean',
     name: '深海',
+    isFree: true,
     family: '现代系',
     description: '深蓝 + 亮青点缀，技术岗标准答案',
     forWho: '软件开发 / 数据科学 / DevOps / 技术岗',
@@ -266,6 +269,7 @@ const TEMPLATES = {
   wine: {
     id: 'wine',
     name: '勃艮第',
+    isFree: true,
     family: '个性系',
     description: '深酒红 + 铜色细节，优雅不张扬',
     forWho: '设计 / 品牌 / 时尚 / 艺术 / 策展',

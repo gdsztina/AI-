@@ -38,17 +38,24 @@ export default function TemplatePicker() {
                 <div key={family} className="mb-3 last:mb-0">
                   <p className="text-[10px] font-semibold text-ink-tertiary uppercase tracking-wider mb-2 px-1">{family}</p>
                   <div className="grid grid-cols-3 gap-2">
-                    {templates.map(t => (
+                    {templates.map(t => {
+                      const locked = !state.ui.isPro && !t.isFree
+                      return (
                       <button key={t.id}
-                        onClick={() => { dispatch({ type: 'SET_TEMPLATE', id: t.id }); dispatch({ type: 'TOGGLE_UI', key: 'showTemplatePicker', value: false }) }}
-                        className={`p-2.5 rounded-lg text-left transition-all border-2 ${
+                        onClick={() => {
+                          if (locked) { dispatch({ type: 'TOGGLE_UI', key: 'showPaywall', value: true }); return }
+                          dispatch({ type: 'SET_TEMPLATE', id: t.id }); dispatch({ type: 'TOGGLE_UI', key: 'showTemplatePicker', value: false })
+                        }}
+                        className={`p-2.5 rounded-lg text-left transition-all border-2 relative ${
                           state.template === t.id ? 'border-ink bg-neutral-50' : 'border-transparent hover:bg-neutral-50'
-                        }`}>
+                        } ${locked ? 'opacity-50' : ''}`}>
+                        {locked && <span className="absolute top-1.5 right-1.5 text-[9px] bg-ink text-white px-1.5 py-0.5 rounded-full">PRO</span>}
                         <MiniCard t={t} />
                         <p className="text-[11px] font-semibold text-ink mt-2">{t.name}</p>
                         <p className="text-[9px] text-ink-tertiary leading-tight mt-0.5">{t.forWho.split(' / ').slice(0, 2).join(' / ')}</p>
                       </button>
-                    ))}
+                      )
+                    })}
                   </div>
                 </div>
               )
