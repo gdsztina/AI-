@@ -96,7 +96,7 @@ export default function Home() {
           {[
             { icon: '✏️', title: '写作提示', desc: '每个栏位都有 HR 视角的指导——不是教你怎么编，而是告诉你什么不该写。附真实正反案例，把"负责XX"变成"通过XX达到YY"。' },
             { icon: '🤖', title: 'AI 辅助', desc: '经历描述一键 AI 改写，保留你的事实和数字，只优化结构和表达。粘贴 JD 秒出匹配度分析，告诉你漏了什么关键词。' },
-            { icon: '📄', title: 'PDF 导出', desc: '中文完美排版，所见即所得。A4 纸什么样子，PDF 就是什么样子。免费版可预览全部模板和 AI 功能，导出只需 ¥39.9 永久。' },
+            { icon: '📄', title: 'PDF 导出', desc: '中文完美排版，所见即所得。A4 纸什么样子，PDF 就是什么样子。一键免费导出，无需付费。' },
           ].map((f, i) => (
             <div key={i}>
               <div className="text-2xl mb-3">{f.icon}</div>
@@ -120,10 +120,9 @@ export default function Home() {
               <ul className="space-y-1.5 text-sm text-ink-secondary">
                 <li>· 在线编辑 & 实时预览</li>
                 <li>· 4 套模板（每系列1套）</li>
+                <li>· PDF 免费导出</li>
                 <li>· 写作提示</li>
                 <li>· 5 次 AI 改写</li>
-                <li className="text-ink-tertiary line-through">· PDF 导出</li>
-                <li className="text-ink-tertiary line-through">· 全部 12 套模板</li>
               </ul>
               <button onClick={() => navigate('/builder')}
                 className="w-full mt-5 py-2.5 border border-border rounded-lg text-sm text-ink hover:bg-neutral-50 transition-colors">
@@ -134,17 +133,16 @@ export default function Home() {
             <div className="bg-ink rounded-xl p-6 text-left relative">
               <span className="absolute -top-2.5 right-4 bg-white text-ink text-xs px-2.5 py-0.5 rounded-full font-medium border border-border">推荐</span>
               <div className="text-xs text-neutral-400 mb-1 uppercase tracking-wide">专业版</div>
-              <div className="text-2xl font-bold text-white mb-4">¥39.9 <span className="text-sm font-normal text-neutral-400">/ 永久</span></div>
+              <div className="text-2xl font-bold text-white mb-4">¥29.9 <span className="text-sm font-normal text-neutral-400">/ 永久</span></div>
               <ul className="space-y-1.5 text-sm text-neutral-300">
                 <li>· 免费版全部功能</li>
-                <li>· PDF 高清导出</li>
                 <li>· 全部 12 套模板</li>
                 <li>· 无限 AI + JD 匹配</li>
                 <li>· 后续更新免费</li>
               </ul>
               <button onClick={() => navigate('/builder?upgrade=true')}
                 className="w-full mt-5 py-2.5 bg-white text-ink rounded-lg text-sm font-medium hover:bg-neutral-100 transition-colors">
-                升级 ¥39.9
+                升级 ¥29.9
               </button>
             </div>
           </div>

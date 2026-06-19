@@ -12,8 +12,8 @@ export default function PaywallModal() {
         </svg>
       </div>
 
-      <h3 className="text-lg font-bold text-ink mb-2">导出 PDF</h3>
-      <p className="text-ink-secondary text-sm mb-6">中文完美排版，所见即所得。</p>
+      <h3 className="text-lg font-bold text-ink mb-2">升级专业版</h3>
+      <p className="text-ink-secondary text-sm mb-6">解锁全部 12 套模板 + 无限 AI 改写</p>
 
       <div className="bg-neutral-50 rounded-xl p-4 mb-6 text-left">
         <div className="flex justify-between items-center mb-3">
@@ -21,14 +21,13 @@ export default function PaywallModal() {
           <span className="text-xs text-ink-tertiary">一次购买 · 永久使用</span>
         </div>
         <ul className="space-y-1.5 text-sm text-ink-secondary">
-          <li>· PDF 高清导出</li>
           <li>· 全部 12 套模板</li>
           <li>· 无限 AI 改写 & JD 匹配</li>
           <li>· 后续更新免费</li>
         </ul>
         <div className="mt-3 pt-3 border-t border-border flex justify-between items-center">
           <span className="text-ink-secondary text-sm">价格</span>
-          <span className="text-xl font-bold text-ink">¥39.9</span>
+          <span className="text-xl font-bold text-ink">¥29.9</span>
         </div>
       </div>
 

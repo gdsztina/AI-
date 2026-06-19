@@ -16,7 +16,6 @@ export default function Builder() {
   const [exporting, setExporting] = useState(false)
 
   const handleExport = useCallback(async () => {
-    if (!state.ui.isPro) { dispatch({ type: 'TOGGLE_UI', key: 'showPaywall', value: true }); return }
     if (!previewRef.current) return
     setExporting(true)
     try {
@@ -33,7 +32,7 @@ export default function Builder() {
       pdf.save(`${state.resume.name || '简历'}.pdf`)
     } catch (e) { alert('导出失败，请重试'); console.error(e) }
     setExporting(false)
-  }, [state.ui.isPro, state.resume.name, dispatch])
+  }, [state.resume.name, dispatch])
 
   const showAi = state.ui.showAiPanel
 
