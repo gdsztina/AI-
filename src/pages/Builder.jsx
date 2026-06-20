@@ -23,32 +23,41 @@ export default function Builder() {
       const isMobile = window.innerWidth < 768
       if (isMobile && state.ui.activeTab !== 'preview') {
         dispatch({ type: 'TOGGLE_UI', key: 'activeTab', value: 'preview' })
-        await new Promise(r => setTimeout(r, 300)) // 等 DOM 渲染完
+        await new Promise(r => setTimeout(r, 300))
       }
 
+      // 超时保护：30 秒没完成就报错
       const el = previewRef.current
-      const scale = isMobile ? 2 : 3  // 桌面 3x 更清晰，手机 2x 防内存不足
-      const canvas = await html2canvas(el, {
-        scale,
-        useCORS: true,
-        backgroundColor: '#ffffff',
-        logging: false,
-      })
+      const scale = isMobile ? 2 : 3
+      const canvas = await Promise.race([
+        html2canvas(el, { scale, useCORS: true, backgroundColor: '#ffffff', logging: false }),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('截图超时')), 30000)),
+      ])
+
       const imgData = canvas.toDataURL('image/jpeg', 0.95)
       const pdf = new jsPDF('p', 'mm', 'a4')
       const pageW = 210, pageH = 297
       const imgW = pageW
       const imgH = (canvas.height * imgW) / canvas.width
 
-      // 分页处理
       let remaining = imgH, position = 0
       while (remaining > 0) {
-        if (position < 0) pdf.addPage()  // 非首页才加新页
+        if (position < 0) pdf.addPage()
         pdf.addImage(imgData, 'JPEG', 0, position, imgW, imgH)
         remaining -= pageH
         position -= pageH
       }
-      pdf.save(`${state.resume.name || '简历'}.pdf`)
+
+      // 用 blob URL 直接触发下载，绕过浏览器拦截
+      const blob = pdf.output('blob')
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `${state.resume.name || '简历'}.pdf`
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      URL.revokeObjectURL(url)
     } catch (e) { alert('导出失败，请重试'); console.error(e) }
     setExporting(false)
   }, [state.resume.name, state.ui.activeTab, dispatch])
