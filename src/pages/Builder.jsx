@@ -19,8 +19,20 @@ export default function Builder() {
     if (!previewRef.current) return
     setExporting(true)
     try {
+      // 手机端：先切换到预览 tab，确保预览区可见
+      const isMobile = window.innerWidth < 768
+      if (isMobile && state.ui.activeTab !== 'preview') {
+        dispatch({ type: 'TOGGLE_UI', key: 'activeTab', value: 'preview' })
+        await new Promise(r => setTimeout(r, 300)) // 等 DOM 渲染完
+      }
+
       const el = previewRef.current
-      const canvas = await html2canvas(el, { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false })
+      const canvas = await html2canvas(el, {
+        scale: isMobile ? 2 : 2,
+        useCORS: true,
+        backgroundColor: '#ffffff',
+        logging: false,
+      })
       const imgData = canvas.toDataURL('image/png')
       const pdf = new jsPDF('p', 'mm', 'a4')
       const imgW = 210, pageH = 297
@@ -32,7 +44,7 @@ export default function Builder() {
       pdf.save(`${state.resume.name || '简历'}.pdf`)
     } catch (e) { alert('导出失败，请重试'); console.error(e) }
     setExporting(false)
-  }, [state.resume.name, dispatch])
+  }, [state.resume.name, state.ui.activeTab, dispatch])
 
   const showAi = state.ui.showAiPanel
 
