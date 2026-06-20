@@ -27,9 +27,15 @@ export default function TemplatePicker() {
         <>
           <div className="fixed inset-0 z-10" onClick={() => dispatch({ type: 'TOGGLE_UI', key: 'showTemplatePicker', value: false })} />
           <div className="absolute top-full left-0 mt-2 bg-white border border-border rounded-xl shadow-xl z-20 w-[calc(100vw-2rem)] max-w-[500px] max-h-[520px] overflow-y-auto p-4">
-            <p className="text-xs text-ink-tertiary mb-3 px-1">
-              12 套模板 · 4 大风格系列 — 同一份内容，不同的人看到不同的你
-            </p>
+            <div className="flex items-center justify-between mb-3 px-1">
+              <p className="text-xs text-ink-tertiary">
+                12 套模板 · 4 大风格系列
+              </p>
+              <button onClick={() => dispatch({ type: 'TOGGLE_UI', key: 'showTemplatePicker', value: false })}
+                className="p-1 rounded hover:bg-neutral-100 text-ink-tertiary hover:text-ink transition-colors">
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+              </button>
+            </div>
 
             {FAMILIES.map(family => {
               const templates = all.filter(t => t.family === family)

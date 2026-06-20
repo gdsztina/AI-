@@ -59,8 +59,8 @@ export default function Builder() {
         <div className={`flex-1 overflow-y-auto bg-neutral-200/50 flex justify-center ${
           state.ui.activeTab !== 'preview' ? 'hidden md:flex' : 'flex'
         }`}>
-          <div className="w-full max-w-[210mm] my-5 mx-3">
-            <div ref={previewRef} className="bg-white shadow-lg" style={{ minHeight: '297mm', padding: '17mm 19mm' }}>
+          <div className="w-full max-w-[210mm] my-5 mx-3 max-md:my-2 max-md:mx-2">
+            <div ref={previewRef} className="bg-white shadow-lg max-md:shadow-sm" style={{ minHeight: '297mm', padding: '17mm 19mm' }}>
               <ResumePreview />
             </div>
           </div>

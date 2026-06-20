@@ -67,8 +67,9 @@ export default function Header({ exporting, onExport }) {
 
           {!state.ui.isPro && (
             <button onClick={() => dispatch({ type: 'TOGGLE_UI', key: 'showPaywall', value: true })}
-              className="text-xs text-ink-secondary hover:text-ink font-medium hidden sm:block">
-              升级专业版 ¥29.9
+              className="text-xs text-ink-secondary hover:text-ink font-medium shrink-0">
+              <span className="hidden sm:inline">升级专业版 ¥29.9</span>
+              <span className="sm:hidden">升级 ¥29.9</span>
             </button>
           )}
 

@@ -93,10 +93,11 @@ export default function ExperienceSection() {
             {/* 顶部：类型选择 + 拖拽 + 删除 */}
             <div className="flex justify-between items-center mb-3">
               <div className="flex items-center gap-2">
+                {/* 桌面端：拖拽手柄 */}
                 <span
                   draggable
                   onDragStart={e => handleDragStart(e, i)} onDragEnd={handleDragEnd}
-                  className="group/drag text-ink-tertiary/40 cursor-grab active:cursor-grabbing hover:text-ink-tertiary transition-colors p-0.5 relative" title="拖拽排序">
+                  className="hidden md:block group/drag text-ink-tertiary/40 cursor-grab active:cursor-grabbing hover:text-ink-tertiary transition-colors p-0.5 relative" title="拖拽排序">
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M7 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM13 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM13 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM13 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" />
                   </svg>
@@ -105,8 +106,22 @@ export default function ExperienceSection() {
                   </span>
                 </span>
 
-                {/* 类型选择器 */}
-                <div className="flex items-center gap-0.5 bg-neutral-100 rounded-lg p-0.5">
+                {/* 手机端：上下移动按钮 */}
+                <div className="flex flex-col md:hidden gap-px">
+                  <button onClick={() => { if (i > 0) dispatch({ type: 'MOVE_EXP', from: i, to: i - 1 }) }}
+                    disabled={i === 0}
+                    className="text-ink-tertiary disabled:opacity-20 hover:text-ink p-0.5 leading-none transition-colors">
+                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" /></svg>
+                  </button>
+                  <button onClick={() => { if (i < experiences.length - 1) dispatch({ type: 'MOVE_EXP', from: i, to: i + 1 }) }}
+                    disabled={i === experiences.length - 1}
+                    className="text-ink-tertiary disabled:opacity-20 hover:text-ink p-0.5 leading-none transition-colors">
+                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+                  </button>
+                </div>
+
+                {/* 桌面端：类型选择按钮组 */}
+                <div className="hidden md:flex items-center gap-0.5 bg-neutral-100 rounded-lg p-0.5">
                   {Object.entries(EXP_TYPES).map(([key, val]) => (
                     <button key={key}
                       onClick={() => updateExp(i, 'type', key)}
@@ -119,6 +134,15 @@ export default function ExperienceSection() {
                     </button>
                   ))}
                 </div>
+
+                {/* 手机端：类型选择下拉 */}
+                <select value={exp.type || 'internship'}
+                  onChange={e => updateExp(i, 'type', e.target.value)}
+                  className="md:hidden text-xs px-2 py-1 rounded-lg border border-border bg-white text-ink font-medium focus:outline-none focus:border-ink">
+                  {Object.entries(EXP_TYPES).map(([key, val]) => (
+                    <option key={key} value={key}>{val.label}</option>
+                  ))}
+                </select>
               </div>
 
               <div className="flex items-center gap-2">
