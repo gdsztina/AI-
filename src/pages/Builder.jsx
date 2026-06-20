@@ -27,20 +27,27 @@ export default function Builder() {
       }
 
       const el = previewRef.current
+      const scale = isMobile ? 2 : 3  // 桌面 3x 更清晰，手机 2x 防内存不足
       const canvas = await html2canvas(el, {
-        scale: isMobile ? 2 : 2,
+        scale,
         useCORS: true,
         backgroundColor: '#ffffff',
         logging: false,
       })
-      const imgData = canvas.toDataURL('image/png')
+      const imgData = canvas.toDataURL('image/jpeg', 0.95)
       const pdf = new jsPDF('p', 'mm', 'a4')
-      const imgW = 210, pageH = 297
+      const pageW = 210, pageH = 297
+      const imgW = pageW
       const imgH = (canvas.height * imgW) / canvas.width
-      let hLeft = imgH, pos = 0
-      pdf.addImage(imgData, 'PNG', 0, pos, imgW, hLeft)
-      hLeft -= pageH
-      while (hLeft > 0) { pos -= pageH; pdf.addPage(); pdf.addImage(imgData, 'PNG', 0, pos, imgW, imgH); hLeft -= pageH }
+
+      // 分页处理
+      let remaining = imgH, position = 0
+      while (remaining > 0) {
+        if (position > 0) pdf.addPage()
+        pdf.addImage(imgData, 'JPEG', 0, position, imgW, imgH)
+        remaining -= pageH
+        position -= pageH
+      }
       pdf.save(`${state.resume.name || '简历'}.pdf`)
     } catch (e) { alert('导出失败，请重试'); console.error(e) }
     setExporting(false)
