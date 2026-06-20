@@ -1,5 +1,11 @@
 # Netlify 配置文件
-# SPA 路由重写 + API 代理
+# SPA 路由重写 + API 代理 + CORS
+
+# 静态资源添加 CORS 头（防止移动浏览器因 crossorigin 属性拒绝加载）
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
 
 [[redirects]]
   from = "/api/*"
