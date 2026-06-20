@@ -9,10 +9,23 @@
   <body>
     <div id="root">
       <!-- JS 加载前的占位，React 挂载后自动替换 -->
-      <div style="display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:-apple-system,sans-serif;color:#a3a3a3;font-size:14px;">
+      <div id="loading-msg" style="display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:-apple-system,sans-serif;color:#a3a3a3;font-size:14px;">
         正在载入...
       </div>
     </div>
+    <script>
+      // 诊断：检测 JS 是否加载
+      window.__DIAG = { jsLoaded: false, errors: [] }
+      window.addEventListener('error', function(e) {
+        window.__DIAG.errors.push(e.message || 'unknown error')
+      })
+      setTimeout(function() {
+        if (!window.__DIAG.jsLoaded && document.getElementById('loading-msg')) {
+          var el = document.getElementById('loading-msg')
+          el.innerHTML = '<div style="text-align:center;padding:40px;"><h2 style="margin-bottom:8px;">加载超时</h2><p style="color:#888;font-size:14px;">请检查网络后刷新重试。</p><p style="color:#aaa;font-size:12px;margin-top:12px;">如多次出现，可能是浏览器不支持此网站。</p></div>'
+        }
+      }, 15000)
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
