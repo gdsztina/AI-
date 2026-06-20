@@ -48,16 +48,22 @@ export default function Builder() {
         position -= pageH
       }
 
-      // 用 blob URL 直接触发下载，绕过浏览器拦截
       const blob = pdf.output('blob')
       const url = URL.createObjectURL(blob)
-      const a = document.createElement('a')
-      a.href = url
-      a.download = `${state.resume.name || '简历'}.pdf`
-      document.body.appendChild(a)
-      a.click()
-      document.body.removeChild(a)
-      URL.revokeObjectURL(url)
+
+      if (isMobile) {
+        // 手机浏览器不允许自动下载，改成新标签页打开，用户自己保存
+        window.open(url, '_blank')
+      } else {
+        // 桌面端直接下载
+        const a = document.createElement('a')
+        a.href = url
+        a.download = `${state.resume.name || '简历'}.pdf`
+        document.body.appendChild(a)
+        a.click()
+        document.body.removeChild(a)
+        URL.revokeObjectURL(url)
+      }
     } catch (e) { alert('导出失败，请重试'); console.error(e) }
     setExporting(false)
   }, [state.resume.name, state.ui.activeTab, dispatch])
