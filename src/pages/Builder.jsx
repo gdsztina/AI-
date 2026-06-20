@@ -43,7 +43,7 @@ export default function Builder() {
       // 分页处理
       let remaining = imgH, position = 0
       while (remaining > 0) {
-        if (position > 0) pdf.addPage()
+        if (position < 0) pdf.addPage()  // 非首页才加新页
         pdf.addImage(imgData, 'JPEG', 0, position, imgW, imgH)
         remaining -= pageH
         position -= pageH
