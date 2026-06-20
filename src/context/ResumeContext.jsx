@@ -44,7 +44,12 @@ const initialState = {
 // ── 从 localStorage 恢复状态 ──
 function loadState() {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY)
+    // 某些移动浏览器（微信内置浏览器、无痕模式等）可能限制 localStorage
+    let storage = null
+    try { storage = window.localStorage } catch { /* 不可用 */ }
+    if (!storage) return initialState
+
+    const saved = storage.getItem(STORAGE_KEY)
     if (saved) {
       const parsed = JSON.parse(saved)
       // 数据迁移：旧版 company → 新版 organization，补齐 type
@@ -209,7 +214,10 @@ export function ResumeProvider({ children }) {
   useEffect(() => {
     const timer = setTimeout(() => {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        let storage = null
+        try { storage = window.localStorage } catch { return }
+        if (!storage) return
+        storage.setItem(STORAGE_KEY, JSON.stringify({
           resume: state.resume,
           template: state.template,
           ui: state.ui,
